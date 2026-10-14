@@ -38,6 +38,9 @@ translations['Available for download. Official Windows installer (Inno Setup) an
 translations['Building a native, lightweight, and privacy-focused cross-platform music player that replaces heavy Electron and ad-filled apps.'] = 'Membangun pemutar musik lintas platform yang native, ringan, dan ramah privasi sebagai alternatif aplikasi Electron yang berat dan sarat iklan.'
 translations['Music · Cross-Platform'] = 'Musik · Lintas Platform'
 translations['Android · Windows'] = 'Android · Windows'
+translations['Mobile Interface Showcase'] = 'Galeri Antarmuka Aplikasi Mobile'
+translations['A look inside the HiFi v2.3.0 mobile experience.'] = 'Tangkapan layar antarmuka pengalaman pengguna pada HiFi v2.3.0.'
+translations['Official feature graphic and mobile app interface screenshots for HiFi v2.3.0.'] = 'Visual banner resmi dan tangkapan layar antarmuka aplikasi mobile untuk HiFi v2.3.0.'
 
 (SITE/'js/i18n-strings.js').write_text('export const strings = '+json.dumps(translations,ensure_ascii=False,indent=2)+';\n', encoding='utf-8')
 
@@ -98,6 +101,28 @@ def project_values(project):
   </section>'''
  else:
   v['PROJECT_CASE_STUDY'] = ''
+
+ screenshots = project.get('screenshots')
+ if screenshots:
+  sc_items = []
+  for sc in screenshots:
+   src_url = e(sc['src'])
+   sc_title = e(sc.get('title', ''))
+   sc_items.append(f'''<div class="pf-screenshot-item">
+    <img src="{src_url}" alt="{sc_title}" loading="lazy" decoding="async"/>
+   </div>''')
+  v['PROJECT_SCREENSHOTS'] = f'''<hr class="border-border/60 animate-blur-reveal delay-300"/>
+  <section class="w-full space-y-4 animate-blur-reveal delay-350 text-sm leading-relaxed text-muted pt-2">
+    <div class="space-y-1">
+      <h2 class="text-xs font-bold text-foreground uppercase tracking-widest">Mobile Interface Showcase</h2>
+      <p class="text-xs text-muted">A look inside the HiFi v2.3.0 mobile experience.</p>
+    </div>
+    <div class="pf-screenshots-scroll">
+      {''.join(sc_items)}
+    </div>
+  </section>'''
+ else:
+  v['PROJECT_SCREENSHOTS'] = ''
  v['PROJECT_DEMO']='' 
  demo=project.get('demo')
  if demo and demo.get('provider')=='local':

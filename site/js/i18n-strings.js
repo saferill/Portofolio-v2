@@ -445,5 +445,8 @@ export const strings = {
   "Available for download. Official Windows installer (Inno Setup) and Android APKs are published on GitHub Releases under GPL-3.0.": "Tersedia untuk diunduh. Installer resmi Windows (Inno Setup) dan APK Android telah diterbitkan di GitHub Releases berlisensi GPL-3.0.",
   "Building a native, lightweight, and privacy-focused cross-platform music player that replaces heavy Electron and ad-filled apps.": "Membangun pemutar musik lintas platform yang native, ringan, dan ramah privasi sebagai alternatif aplikasi Electron yang berat dan sarat iklan.",
   "Music · Cross-Platform": "Musik · Lintas Platform",
-  "Android · Windows": "Android · Windows"
+  "Android · Windows": "Android · Windows",
+  "Mobile Interface Showcase": "Galeri Antarmuka Aplikasi Mobile",
+  "A look inside the HiFi v2.3.0 mobile experience.": "Tangkapan layar antarmuka pengalaman pengguna pada HiFi v2.3.0.",
+  "Official feature graphic and mobile app interface screenshots for HiFi v2.3.0.": "Visual banner resmi dan tangkapan layar antarmuka aplikasi mobile untuk HiFi v2.3.0."
 };

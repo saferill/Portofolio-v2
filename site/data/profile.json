@@ -191,12 +191,28 @@
         "desktop"
       ],
       "status": "available",
-      "thumbnail": "/images/projects/hifi.svg",
+      "thumbnail": "/images/projects/hifi/feature-graphic.png",
       "gallery": [
-        "/images/projects/hifi.svg"
+        "/images/projects/hifi/feature-graphic.png",
+        "/images/projects/hifi/1.png",
+        "/images/projects/hifi/2.png",
+        "/images/projects/hifi/3.png",
+        "/images/projects/hifi/4.png",
+        "/images/projects/hifi/5.png",
+        "/images/projects/hifi/6.png",
+        "/images/projects/hifi/7.png"
+      ],
+      "screenshots": [
+        {"src": "/images/projects/hifi/1.png", "title": "Musik favoritmu, langsung diputar"},
+        {"src": "/images/projects/hifi/2.png", "title": "Cari lagu sesuai suasana hatimu"},
+        {"src": "/images/projects/hifi/3.png", "title": "Kualitas Hi-Res, tampilan bersih"},
+        {"src": "/images/projects/hifi/4.png", "title": "Lirik berjalan bareng lagunya"},
+        {"src": "/images/projects/hifi/5.png", "title": "Dengar bareng teman, kapan saja"},
+        {"src": "/images/projects/hifi/6.png", "title": "Koleksimu, semua di satu tempat"},
+        {"src": "/images/projects/hifi/7.png", "title": "Atur sesuai selera kamu"}
       ],
       "featured": true,
-      "visualNote": "Identity and release package for HiFi v2.3.0.",
+      "visualNote": "Official feature graphic and mobile app interface screenshots for HiFi v2.3.0.",
       "need": "Building a native, lightweight, and privacy-focused cross-platform music player that replaces heavy Electron and ad-filled apps.",
       "access": "Available for download. Official Windows installer (Inno Setup) and Android APKs are published on GitHub Releases under GPL-3.0."
     },

@@ -45,3 +45,11 @@
 .pf-casestudy-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--color-border);color:var(--color-muted);white-space:nowrap;flex-shrink:0}
 .pf-casestudy-text{font-size:12px;line-height:1.6;color:var(--color-muted)}
 
+/* Mobile App Interface Showcase Scroll */
+.pf-screenshots-scroll{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pf-screenshot-item{flex:0 0 190px;scroll-snap-align:start;border-radius:1.25rem;overflow:hidden;border:1px solid var(--color-border);box-shadow:0 8px 24px rgba(0,0,0,0.08);background:var(--color-surface-nested,rgba(128,128,128,0.05));transition:transform .25s ease,box-shadow .25s ease}
+@media(min-width:640px){.pf-screenshot-item{flex:0 0 220px}}
+.pf-screenshot-item:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.18)}
+.pf-screenshot-item img{display:block;width:100%;height:auto}
+
+
