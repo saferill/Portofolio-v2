@@ -37,8 +37,8 @@
       "id": "Saya mengembangkan Coda sebagai proyek musik web personal, dengan fokus menyatukan pencarian dan pemutaran musik dalam pengalaman browser yang sama."
     },
     "statusText": {
-      "en": "Available as a web app. Open Coda to try it; music availability depends on the source services. HiFi is a separate Android and desktop project that is still in development.",
-      "id": "Sudah tersedia sebagai aplikasi web. Buka Coda untuk mencobanya; ketersediaan musik bergantung pada layanan sumber. HiFi adalah proyek Android dan desktop terpisah yang masih dikembangkan."
+      "en": "Available as a web app. Open Coda to try it; music availability depends on the source services. HiFi is my native Android and desktop music application.",
+      "id": "Sudah tersedia sebagai aplikasi web. Buka Coda untuk mencobanya; ketersediaan musik bergantung pada layanan sumber. HiFi adalah aplikasi musik native saya untuk Android dan desktop."
     }
   },
   "safevideos": {
@@ -57,43 +57,73 @@
   },
   "hifi": {
     "story": {
-      "en": "Where Coda offers listening through a website, HiFi explores a dedicated app experience for Android and desktop. The current work connects song search with a now-playing screen and queue controls, including shuffle and radio-style continuation.",
-      "id": "Jika Coda menawarkan pemutaran melalui website, HiFi mengembangkan pengalaman aplikasi khusus untuk Android dan desktop. Pengerjaan saat ini menghubungkan pencarian lagu dengan layar pemutar dan kontrol antrean, termasuk shuffle serta kelanjutan lagu bergaya radio."
+      "en": "Most modern desktop music players rely on memory-heavy Electron wrappers laden with telemetry, while mobile streaming apps frequently restrict background playback with intrusive ads. HiFi was engineered to prove that a cross-platform music player can be 100% native, lightweight, ad-free, and privacy-first using Kotlin Multiplatform (KMP) and Compose Multiplatform—sharing over 90% of UI and business logic between Android and Windows without sacrificing low-level audio fidelity.",
+      "id": "Banyak pemutar musik desktop modern dibuat dengan framework Electron berbasis web yang memakan ratusan MB RAM saat idle dan sarat pelacak data. Di sisi mobile, aplikasi streaming resmi kerap membatasi pemutaran di latar belakang dan dijejali iklan yang mengganggu. HiFi dikembangkan untuk membuktikan bahwa pemutar musik lintas platform bisa hadir secara 100% native, ringan, bebas iklan, dan ramah privasi menggunakan Kotlin Multiplatform (KMP) dan Compose Multiplatform—berbagi lebih dari 90% basis kode UI dan logika bisnis antara Android dan Windows tanpa mengorbankan performa audio low-level."
     },
     "focus": {
-      "en": "I develop HiFi as my Android and desktop music-app project. The current implementation includes player and queue flows, with an Android-specific stream integration; desktop playback is not yet verified.",
-      "id": "Saya mengembangkan HiFi sebagai proyek aplikasi musik untuk Android dan desktop. Implementasi saat ini mencakup alur pemutar dan antrean, dengan integrasi stream khusus Android; pemutaran desktop belum diverifikasi."
-    },
-    "progress": {
-      "implemented": {
-        "en": [
-          "Song-search interface and music data requests",
-          "Now-playing screen with play/pause and seek controls",
-          "Queue management, shuffle, and radio continuation logic",
-          "Android native audio-stream integration"
-        ],
-        "id": [
-          "Antarmuka pencarian lagu dan permintaan data musik",
-          "Layar pemutar dengan kontrol putar/jeda dan seek",
-          "Pengelolaan antrean, shuffle, dan logika kelanjutan radio",
-          "Integrasi stream audio native Android"
-        ]
-      },
-      "unverified": {
-        "en": [
-          "Android-device playback and the desktop playback path still need validation.",
-          "Cross-platform reliability and release readiness have not been confirmed."
-        ],
-        "id": [
-          "Pemutaran pada perangkat Android dan jalur pemutaran desktop masih perlu divalidasi.",
-          "Keandalan lintas platform serta kesiapan rilis belum dipastikan."
-        ]
-      }
+      "en": "I architected HiFi using Clean Architecture and MVI/MVVM with Coroutines and StateFlow. The system features a dual-engine audio pipeline: AndroidX Media3/ExoPlayer on Android (integrated with MediaSessionService, Bluetooth headsets, and Android Auto), and native C/C++ libmpv-2.dll bindings on Windows for gapless, low-latency, Hi-Res lossless decoding (FLAC/Opus) at a fraction of Chromium's memory footprint. Data caching and network synchronization are driven by AndroidX Room SQLite and Ktor with connection pooling.",
+      "id": "Saya merancang arsitektur HiFi menggunakan Clean Architecture dan MVI/MVVM dengan Coroutines dan StateFlow. Sistem ini mengadopsi dual-engine audio pipeline: AndroidX Media3/ExoPlayer di Android (terintegrasi dengan MediaSessionService, headset Bluetooth, dan Android Auto), serta native bindings C/C++ libmpv-2.dll di Windows untuk pemutaran gapless, latensi rendah, dan decoding Hi-Res lossless (FLAC/Opus) dengan konsumsi RAM jauh lebih hemat dibanding Chromium. Caching data dan jaringan asinkron dikelola oleh AndroidX Room SQLite dan Ktor dengan connection pooling."
     },
     "statusText": {
-      "en": "In development. The features listed here are present in the reviewed code, not a claim of a fully tested release. No public download is provided in this portfolio.",
-      "id": "Masih dalam pengembangan. Fitur yang dicantumkan terlihat pada kode yang diperiksa, bukan klaim rilis yang sudah diuji sepenuhnya. Belum ada unduhan publik di portfolio ini."
-    }
+      "en": "Production Release — v2.3.0 (Active & Maintained). Validated on physical Android hardware (Vivo V2039, Android 11+) and Windows 10/11 x64 workstations. Official Windows Inno Setup installer (HiFi-2.3.0-Setup.exe) and Android APKs (arm64-v8a, armeabi-v7a, universal) are published under GPL-3.0 on GitHub Releases.",
+      "id": "Production Release — v2.3.0 (Aktif & Terawat). Telah divalidasi pada perangkat keras fisik Android (Vivo V2039, Android 11+) dan workstation Windows 10/11 x64. Installer resmi Windows (HiFi-2.3.0-Setup.exe via Inno Setup) dan APK Android (arm64-v8a, armeabi-v7a, universal) telah diterbitkan di bawah lisensi GPL-3.0 di GitHub Releases."
+    },
+    "caseStudy": [
+      {
+        "title": {
+          "en": "Syllable-Level Real-Time Synced Lyrics",
+          "id": "Sinkronisasi Lirik Kata-demi-Kata Real-Time"
+        },
+        "badge": {
+          "en": "60/120 FPS Rendering",
+          "id": "Rendering 60/120 FPS"
+        },
+        "problem": {
+          "en": "Unifying diverse timestamp formats from LRCLIB, Spotify, and YouTube TimedText into Compose Multiplatform with fluid word animations without dropping UI frames.",
+          "id": "Menyatukan format timestamp dari LRCLIB, Spotify, dan YouTube TimedText ke dalam Compose Multiplatform dengan animasi kata yang mulus tanpa menurunkan frame rate."
+        },
+        "solution": {
+          "en": "Architected a millisecond-precision coroutine audio progress interpolator that calculates active syllable timing and renders a real-time glow shader over active lyrics.",
+          "id": "Merancang interpolator progress coroutine berpresisi milidetik yang menghitung posisi aktif lagu dan merender efek pendaran gradasi (glow shader) dinamis pada kata yang dinyanyikan."
+        }
+      },
+      {
+        "title": {
+          "en": "Smart Chunked Offline Audio Caching",
+          "id": "Arsitektur Caching Audio Cerdas Offline"
+        },
+        "badge": {
+          "en": "SHA Checksum & LRU",
+          "id": "SHA Checksum & LRU"
+        },
+        "problem": {
+          "en": "Enabling instant zero-bandwidth offline playback for previously streamed songs while strictly preventing uncontrolled disk and RAM growth.",
+          "id": "Memungkinkan pemutaran ulang offline tanpa kuota untuk lagu yang pernah didengarkan, sekaligus mencegah memori perangkat penuh tak terkontrol."
+        },
+        "solution": {
+          "en": "Implemented a chunked streaming write pipeline directly to local storage verified via checksum hashing and guarded by a Least Recently Used (LRU) disk eviction policy.",
+          "id": "Menerapkan chunked audio caching yang menulis stream audio ke disk lokal saat lagu diputar, diverifikasi hash checksum, dan dikelola kebijakan retensi Least Recently Used (LRU)."
+        }
+      },
+      {
+        "title": {
+          "en": "Windows Distribution Optimization",
+          "id": "Optimasi Distribusi Paket Windows"
+        },
+        "badge": {
+          "en": "LZMA2 / 22% Smaller",
+          "id": "LZMA2 / 22% Lebih Hemat"
+        },
+        "problem": {
+          "en": "Standard MSI installers caused system UAC permission conflicts, failed installations on non-admin accounts, and bloated package sizes beyond 228 MB.",
+          "id": "Paket MSI standar kerap memicu konflik izin sistem (UAC), gagal instalasi di PC non-admin, dan ukuran filenya membengkak hingga di atas 228 MB."
+        },
+        "solution": {
+          "en": "Engineered an Inno Setup packaging pipeline with LZMA2/Ultra compression—reducing installer size by 22% to ~179 MB while bundling an isolated embedded JRE and native libmpv-2.dll.",
+          "id": "Mengonfigurasi pipeline packaging Inno Setup dengan kompresi LZMA2/Ultra—memangkas ukuran installer sebesar 22% menjadi ~179 MB lengkap dengan runtime JRE mandiri dan libmpv-2.dll."
+        }
+      }
+    ]
   },
   "linko": {
     "story": {

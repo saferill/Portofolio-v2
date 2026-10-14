@@ -15,6 +15,30 @@ for note in notes.values():
   translations[note[field]['en']]=note[field]['id']
  for group in note.get('progress',{}).values():
   translations.update(zip(group['en'],group['id']))
+ if 'caseStudy' in note:
+  for item in note['caseStudy']:
+   translations[item['title']['en']] = item['title']['id']
+   translations[item['badge']['en']] = item['badge']['id']
+   translations[item['problem']['en']] = item['problem']['id']
+   translations[item['solution']['en']] = item['solution']['id']
+
+translations['Engineering Case Study & Technical Solutions'] = 'Studi Kasus Rekayasa & Solusi Teknis'
+translations['Architectural challenges and low-level solutions solved during the v2.3.0 production cycle.'] = 'Tantangan arsitektur dan solusi tingkat rendah yang diselesaikan pada siklus rilis v2.3.0.'
+translations['Challenge:'] = 'Tantangan:'
+translations['Solution:'] = 'Solusi:'
+translations['Download HiFi v2.3.0'] = 'Unduh HiFi v2.3.0'
+translations['A high-performance, ad-free native music player for Android and Windows built with Kotlin Multiplatform and libmpv.'] = 'Pemutar musik lintas platform native berkinerja tinggi, bebas iklan, dan ramah privasi untuk Android dan Windows yang dibangun dengan Kotlin Multiplatform dan libmpv.'
+translations['Ad-free streaming with background playback and Android Auto support'] = 'Streaming tanpa iklan dengan pemutaran latar belakang dan dukungan Android Auto'
+translations['Syllable-level real-time synced lyrics and multi-language translation'] = 'Sinkronisasi lirik kata-demi-kata real-time dan terjemahan multi-bahasa'
+translations['Dual-engine audio: AndroidX Media3 (ExoPlayer) & native libmpv-2 C/C++ engine'] = 'Dual-engine audio: AndroidX Media3 (ExoPlayer) & mesin native C/C++ libmpv-2'
+translations['10-band parametric equalizer, bass booster, and Spotify Canvas loop'] = 'Equalizer parametrik 10-band, bass booster, dan animasi loop Spotify Canvas'
+translations['Smart chunked offline audio caching with LRU retention policy'] = 'Smart chunked offline audio caching dengan kebijakan retensi memori LRU'
+translations['100% privacy: zero analytics, zero trackers, open-source under GPL-3.0'] = '100% privasi: tanpa analitik, tanpa pelacak pihak ketiga, open-source berlisensi GPL-3.0'
+translations['Available for download. Official Windows installer (Inno Setup) and Android APKs are published on GitHub Releases under GPL-3.0.'] = 'Tersedia untuk diunduh. Installer resmi Windows (Inno Setup) dan APK Android telah diterbitkan di GitHub Releases berlisensi GPL-3.0.'
+translations['Building a native, lightweight, and privacy-focused cross-platform music player that replaces heavy Electron and ad-filled apps.'] = 'Membangun pemutar musik lintas platform yang native, ringan, dan ramah privasi sebagai alternatif aplikasi Electron yang berat dan sarat iklan.'
+translations['Music · Cross-Platform'] = 'Musik · Lintas Platform'
+translations['Android · Windows'] = 'Android · Windows'
+
 (SITE/'js/i18n-strings.js').write_text('export const strings = '+json.dumps(translations,ensure_ascii=False,indent=2)+';\n', encoding='utf-8')
 
 def fragment(name, data):
@@ -30,6 +54,7 @@ def project_values(project):
  v['PROJECT_FEATURES']='\n'.join('• '+e(f) for f in project['features'])
  v['FEATURES_HEADING']='Key Features' if project['status']=='available' else 'Features in Development'
  v['FEATURE_ITEMS']=''.join('<li>'+e(item)+'</li>' for item in project['features'])
+ v['PROJECT_ACTION_LABEL']=e(project.get('actionLabel') or f"Open {project['title']}")
  v['PROJECT_ACTION']=fragment('project-action',v) if project.get('url') else '<span class="inline-flex items-center gap-x-2 px-6 py-3 rounded-full border border-border text-muted text-[11px] font-bold">Not released yet</span>'
  note=notes.get(project['slug'],{})
  v['PROJECT_STORY']=e(note.get('story',{}).get('en',''))
@@ -40,6 +65,39 @@ def project_values(project):
   for key in ['implemented','unverified']:
    v['PROGRESS_'+key.upper()]=''.join('<li>'+e(item)+'</li>' for item in note['progress'][key]['en'])
   v['PROJECT_PENDING']='<h3 class="text-xs font-bold text-foreground">Still to Build or Validate</h3><ul class="pf-progress-list">'+v['PROGRESS_UNVERIFIED']+'</ul>'
+ 
+ case_study = note.get('caseStudy')
+ if case_study:
+  cs_cards = []
+  for item in case_study:
+   t = e(item['title']['en'])
+   b = e(item['badge']['en'])
+   p_text = e(item['problem']['en'])
+   s_text = e(item['solution']['en'])
+   cs_cards.append(f'''<div class="pf-casestudy-card">
+    <div class="space-y-2">
+      <div class="pf-casestudy-header">
+        <h3 class="font-bold text-foreground text-sm leading-snug">{t}</h3>
+        <span class="pf-casestudy-badge">{b}</span>
+      </div>
+      <p class="pf-casestudy-text"><strong class="text-foreground font-semibold">Challenge:</strong> {p_text}</p>
+    </div>
+    <div class="pt-2 border-t border-border/40">
+      <p class="pf-casestudy-text"><strong class="text-foreground font-semibold">Solution:</strong> {s_text}</p>
+    </div>
+  </div>''')
+  v['PROJECT_CASE_STUDY'] = f'''<hr class="border-border/60 animate-blur-reveal delay-300"/>
+  <section class="w-full space-y-5 animate-blur-reveal delay-350 text-sm leading-relaxed text-muted pt-2">
+    <div class="space-y-1">
+      <h2 class="text-xs font-bold text-foreground uppercase tracking-widest">Engineering Case Study & Technical Solutions</h2>
+      <p class="text-xs text-muted">Architectural challenges and low-level solutions solved during the v2.3.0 production cycle.</p>
+    </div>
+    <div class="pf-casestudy-grid">
+      {''.join(cs_cards)}
+    </div>
+  </section>'''
+ else:
+  v['PROJECT_CASE_STUDY'] = ''
  v['PROJECT_DEMO']='' 
  demo=project.get('demo')
  if demo and demo.get('provider')=='local':

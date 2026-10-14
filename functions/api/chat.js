@@ -63,10 +63,16 @@ function getFaqReply(query, lang) {
       : `Syafril's experience spans multimedia design, accounting, and developing practical productivity apps.\n\n[Learn more on the About page](/about)`;
   }
 
-  if (/proyek|project|aplikasi|\bapps?\b|download|unduh|word academic|coda|safevideos|tempmail|hifi|linko|alhuda/.test(q)) {
+  if (/\bhifi\b/.test(q)) {
     return lang === 'id'
-      ? `Berikut beberapa proyek Syafril:\n- **[Word Academic](/projects/word-academic)** — Add-in Microsoft Word untuk format skripsi/tugas otomatis\n- **[Coda](/projects/coda)** — Web app pemutar musik & produktivitas\n- **[SafeVideos](/projects/safevideos)** — Web video utility\n- **[TempMail Pro](/projects/tempmail-pro)** — Layanan disposable email\n- Proyek dalam pengembangan: **HiFi**, **Linko**, **AlHuda**\n\n[Lihat semua proyek di sini](/projects)`
-      : `Here are Syafril’s key projects:\n- **[Word Academic](/projects/word-academic)** — Microsoft Word add-in for automated academic formatting\n- **[Coda](/projects/coda)** — Web-based music & productivity player\n- **[SafeVideos](/projects/safevideos)** — Web video downloader utility\n- **[TempMail Pro](/projects/tempmail-pro)** — Temporary email utility\n- In development: **HiFi**, **Linko**, **AlHuda**\n\n[View all projects](/projects)`;
+      ? `**HiFi** adalah aplikasi pemutar musik native lintas platform (Android & Windows Desktop) yang ringan, bebas iklan, dan ramah privasi menggunakan Kotlin Multiplatform dan libmpv.\n\n🎉 **HiFi v2.3.0 sudah resmi dirilis!**\n- [Lihat detail & studi kasus HiFi](/projects/hifi)\n- [Unduh Installer Windows / APK di GitHub Releases](https://github.com/saferill/HiFi/releases/tag/v2.3.0)`
+      : `**HiFi** is a high-performance, ad-free native music player for Android and Windows Desktop built with Kotlin Multiplatform and libmpv.\n\n🎉 **HiFi v2.3.0 is officially released!**\n- [View HiFi details & engineering case study](/projects/hifi)\n- [Download Windows Setup / APKs on GitHub Releases](https://github.com/saferill/HiFi/releases/tag/v2.3.0)`;
+  }
+
+  if (/proyek|project|aplikasi|\bapps?\b|download|unduh|word academic|coda|safevideos|tempmail|linko|alhuda/.test(q)) {
+    return lang === 'id'
+      ? `Berikut beberapa proyek Syafril:\n- **[HiFi](/projects/hifi)** — Pemutar musik native Android & Windows (Rilis v2.3.0)\n- **[Word Academic](/projects/word-academic)** — Add-in Microsoft Word untuk format skripsi/tugas otomatis\n- **[Coda](/projects/coda)** — Web app pemutar musik & produktivitas\n- **[SafeVideos](/projects/safevideos)** — Web video utility\n- **[TempMail Pro](/projects/tempmail-pro)** — Layanan disposable email\n- Proyek dalam pengembangan: **Linko**, **AlHuda**\n\n[Lihat semua proyek di sini](/projects)`
+      : `Here are Syafril’s key projects:\n- **[HiFi](/projects/hifi)** — Native cross-platform music player for Android & Windows (v2.3.0 Released)\n- **[Word Academic](/projects/word-academic)** — Microsoft Word add-in for automated academic formatting\n- **[Coda](/projects/coda)** — Web-based music & productivity player\n- **[SafeVideos](/projects/safevideos)** — Web video downloader utility\n- **[TempMail Pro](/projects/tempmail-pro)** — Temporary email utility\n- In development: **Linko**, **AlHuda**\n\n[View all projects](/projects)`;
   }
 
   if (/contact|reach|kontak|hubungi|whatsapp|wa\b|email|instagram/.test(q)) {

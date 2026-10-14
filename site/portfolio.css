@@ -35,3 +35,13 @@
 .pf-cv-button:hover{opacity:.78}
 .pf-cv-button:focus-visible{outline:2px solid var(--color-foreground);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.pf-cv-button{transition:none}}
+
+/* Engineering Case Study Grid & Cards */
+.pf-casestudy-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:768px){.pf-casestudy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pf-casestudy-card{border:1px solid var(--color-border);border-radius:1rem;padding:1.25rem;background-color:rgba(128,128,128,0.04);display:flex;flex-direction:column;justify-content:space-between;gap:1rem;transition:border-color .2s,box-shadow .2s}
+.pf-casestudy-card:hover{border-color:var(--color-border-darker,var(--color-foreground))}
+.pf-casestudy-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.pf-casestudy-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--color-border);color:var(--color-muted);white-space:nowrap;flex-shrink:0}
+.pf-casestudy-text{font-size:12px;line-height:1.6;color:var(--color-muted)}
+
