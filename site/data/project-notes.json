@@ -65,8 +65,8 @@
       "id": "Saya merancang arsitektur HiFi menggunakan Clean Architecture dan MVI/MVVM dengan Coroutines dan StateFlow. Sistem ini mengadopsi dual-engine audio pipeline: AndroidX Media3/ExoPlayer di Android (terintegrasi dengan MediaSessionService, headset Bluetooth, dan Android Auto), serta native bindings C/C++ libmpv-2.dll di Windows untuk pemutaran gapless, latensi rendah, dan decoding Hi-Res lossless (FLAC/Opus) dengan konsumsi RAM jauh lebih hemat dibanding Chromium. Caching data dan jaringan asinkron dikelola oleh AndroidX Room SQLite dan Ktor dengan connection pooling."
     },
     "statusText": {
-      "en": "Production Release — v2.3.0 (Active & Maintained). Validated on physical Android hardware (Vivo V2039, Android 11+) and Windows 10/11 x64 workstations. Official Windows Inno Setup installer (HiFi-2.3.0-Setup.exe) and Android APKs (arm64-v8a, armeabi-v7a, universal) are published under GPL-3.0 on GitHub Releases.",
-      "id": "Production Release — v2.3.0 (Aktif & Terawat). Telah divalidasi pada perangkat keras fisik Android (Vivo V2039, Android 11+) dan workstation Windows 10/11 x64. Installer resmi Windows (HiFi-2.3.0-Setup.exe via Inno Setup) dan APK Android (arm64-v8a, armeabi-v7a, universal) telah diterbitkan di bawah lisensi GPL-3.0 di GitHub Releases."
+      "en": "Production Release — v2.3.2 (Active & Maintained). Validated on physical Android hardware (Vivo V2039, Android 11+) and Windows 10/11 x64 workstations. Official Windows Inno Setup installer (HiFi-2.3.2-Setup.exe) and Android APKs (arm64-v8a, armeabi-v7a, universal) are published under GPL-3.0 on GitHub Releases.",
+      "id": "Production Release — v2.3.2 (Aktif & Terawat). Telah divalidasi pada perangkat keras fisik Android (Vivo V2039, Android 11+) dan workstation Windows 10/11 x64. Installer resmi Windows (HiFi-2.3.2-Setup.exe via Inno Setup) dan APK Android (arm64-v8a, armeabi-v7a, universal) telah diterbitkan di bawah lisensi GPL-3.0 di GitHub Releases."
     },
     "caseStudy": [
       {
